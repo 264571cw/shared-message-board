@@ -1,0 +1,21 @@
+- insert:
+    - id: team-isolation
+      name: '@local/team-isolation'
+      config:
+        enabled: true
+        maxTasks: 256
+        maxConcurrent: 8
+        defaultTeamEnabled: true
+        subagentProvider: spawn
+        subagentPreset: standard
+        resultRoot: jobs/_team
+        watchdog:
+          enabled: false
+          intervalMs: 60000
+          defaultTimeoutMs: 1800000
+          stallMs: 300000
+        board:
+          enabled: true
+          to: dsh-seat-b
+          url: http://127.0.0.1:8800
+          tokensFile: ./data/board/tokens4.json

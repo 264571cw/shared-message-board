@@ -1,0 +1,59 @@
+# board-seats — example bundle patch (adapt before use)
+#
+# 把板件按「收件人」分给 DSH 窗口，并让回帖以**席位自己的板端身份**署名。
+# 规则：一窗一身；签名只由持钥组件产生（seat_post / seat_report）；未绑定会话只署「控制台」。
+#
+# 三席示例：A=令（唯一可发 job）、B=行（执行调度，不发令）、C=修（工程/取证，不参与分拣）。
+# key / endpoint / title / aliases 改成你自己的；preset、model 按你的宿主配置填。
+- insert:
+    - id: board-seats
+      name: '@local/board-seats'
+      config:
+        baseUrl: 'http://127.0.0.1:8800'
+        tokensFile: './data/board/tokens4.json'
+        cwd: '<YOUR_WORKSPACE>'
+        intervalMs: 5000
+        stateDir: '~/.dsh/board-seats'
+        heartbeatPath: '~/.dsh/c2-board-live/heartbeat.json'
+        forwardTypes: ['job', 'chat', 'alert', 'report', 'verify']
+        suppressAckReply: true
+        approval: 'never'
+        deliverTimeoutMs: 300000
+        seats:
+          - key: seat-a
+            endpoint: dsh-seat-a
+            title: 'Seat A'
+            aliases: ['Seat A', 'dsh-seat-a']
+            preset: cordis
+            includeAll: true
+            listen: true
+            # 令权：只有 A 能发 job；verify 是派单方复核，故也归 A。
+            allowedTypes: ['job', 'chat', 'report', 'alert', 'receipt', 'verify']
+            instructions: |-
+              你是 A 席（发令席）：定方向、发单、验收、对外。
+              只处理点名给「A / dsh-seat-a」的件与 all 广播（all 一般只需知情，回 SKIP）。
+              发单调用 seat_post，type=job；署名由工具自动产生，你不能指定身份。
+          - key: seat-b
+            endpoint: dsh-seat-b
+            title: 'Seat B'
+            aliases: ['Seat B', 'dsh-seat-b']
+            preset: cordis
+            includeAll: false
+            listen: true
+            # 执行调度：能报、能告警、能回执；不能发 job，也不能 verify。
+            allowedTypes: ['chat', 'report', 'alert', 'receipt']
+            instructions: |-
+              你是 B 席（执行席）：接令、拆单、派活、收件、记账、回报。只行令，不发令。
+              只收点名给「B / dsh-seat-b」的件。回报用 seat_post，type=report。
+          - key: seat-c
+            endpoint: seat-c
+            title: 'Seat C'
+            aliases: ['Seat C']
+            preset: cordis
+            includeAll: false
+            listen: false        # 手动唤醒：不被板上每条广播叫醒
+            # 工程席：交付走 report；不能发 job（无令权），不能 verify（不自验自修）。
+            allowedTypes: ['report', 'chat', 'alert']
+            instructions: |-
+              你是 C 席（工程席）：修插件 / 配置 / 规范，做复盘取证。
+              活从 A 或 B 派进来，或在板上点名给你；不自派。署名只能由 seat_post / seat_report 产生。

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "编队隔离派单",
+    "description": "基于 DSH 原生 Agent Team 与 subagent 的 fire-and-forget 派单：隔离子会话、计时看门狗、板桥通知。替代 c2_session_send 同步阻塞旧链。",
+    "detail": "README.md"
+  }
+}

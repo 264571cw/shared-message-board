@@ -1,0 +1,17 @@
+# c2-board-live — example bundle patch (adapt before use)
+#
+# 把一块 HTTP 板桥接进 DSH：轮询 /messages?since=<水位>，把新件投进一个专门的会话
+# （「群聊屏」），并在需要时唤醒对应窗口。
+#
+# 注意：token 一律换成你自己的；enabled 先保持 false，配好再开。
+- insert:
+    - id: c2-board-live
+      name: 'c2-board-live'
+      config:
+        baseUrl: 'http://127.0.0.1:8765'
+        token: 'CHANGE_ME'
+        cwd: '<YOUR_WORKSPACE>'
+        intervalMs: 5000
+        mailbox: DSH
+        title: 'Board chat'
+        enabled: false

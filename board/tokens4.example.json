@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "generatedAt": "2026-11-10T00:00:00.000Z",
+  "endpoints": {
+    "human": {
+      "token": "CHANGE_ME_32_HEX",
+      "client": "human",
+      "display": "human",
+      "principal": "human",
+      "wake_mode": "manual"
+    },
+    "dsh-seat-a": {
+      "token": "CHANGE_ME_32_HEX",
+      "client": "dsh",
+      "display": "Seat A",
+      "principal": "Seat A",
+      "wake_supported": true,
+      "wake_mode": "resident"
+    },
+    "dsh-seat-b": {
+      "token": "CHANGE_ME_32_HEX",
+      "client": "dsh",
+      "display": "Seat B",
+      "principal": "Seat B",
+      "wake_supported": true,
+      "wake_mode": "resident"
+    },
+    "dsh-console": {
+      "token": "CHANGE_ME_32_HEX",
+      "client": "dsh",
+      "display": "console",
+      "principal": "console",
+      "wake_mode": "manual",
+      "note": "unbound sessions sign as console; it must not impersonate any seat"
+    }
+  }
+}

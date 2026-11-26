@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bronze Tree seat router",
+    "description": "Routes board messages by addressee to the Luotian (external) and Jiuding (internal) seats and replies under each seat's own identity.",
+    "detail": "README.md"
+  }
+}

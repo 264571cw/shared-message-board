@@ -1,0 +1,25 @@
+# path-guard — example bundle patch (adapt before use)
+#
+# 把「不许写这些目录」从守则里的一句话，变成一次结构性拒绝：
+# 结构化工具（write / edit / apply_patch）命中保护路径即拒，并留一行可复核的日志。
+#
+# 边界说明：shell（pwsh / bash）只观察不拦——命令文本匹配永远不是边界，
+# 真正的写权限边界应由文件系统 ACL 或宿主沙箱承担。本插件定位是「防手滑 + 留证据」。
+- insert:
+    - id: path-guard
+      name: '@local/path-guard'
+      config:
+        # 相对路径以此为基准解析。
+        cwd: '<YOUR_WORKSPACE>'
+        # enforce＝命中即拒；dry-run＝只记日志不拦（热重载生效）。
+        mode: 'enforce'
+        # shell 观察档：dry-run（只记）| enforce（也拦写动词命令，慎用）
+        shellMode: 'dry-run'
+        logPath: '~/.dsh/path-guard/decisions.ndjson'
+        protected:
+          - path: 'engine'
+            reason: '生成物/AI 不得直写的目录（示例）。'
+          - path: 'project'
+            reason: '权威项目数据目录（含 state）。只由引擎写；直写＝污染。'
+          - path: 'data/store.db'
+            reason: '数据库只经配套脚本读写，直写会破坏约定。'

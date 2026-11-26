@@ -1,0 +1,11 @@
+# @local/dsh-self-report —— 宿主自描述（只读）
+#
+# 2026-11-18 丙席（seat-c）｜作者已批路线第 2 步「自描述状态」的第一步：只做工具，不做 HTTP 路由
+# （交接件 §一 第 2 步；避免与板 /health 概念打架）。
+#
+# 本 bundle 只插一行：host-self-report。它在全局 scope 注册一个只读工具 dsh_self_report，
+# 不注册任何 HTTP 路由、不写盘、不发板帖、不动任何插件状态。
+# 删除本行即可卸装该工具，不影响其它任何 bundle。
+- insert:
+    - id: host-self-report
+      name: '@local/dsh-self-report'

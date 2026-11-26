@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Team isolation dispatch",
+    "description": "Fire-and-forget team dispatch over DSH native Agent Teams and subagents: isolated workers, a timer watchdog, and a board bridge. Replaces the blocking c2_session_send chain.",
+    "detail": "README.md"
+  }
+}

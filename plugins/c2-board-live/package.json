@@ -1,0 +1,33 @@
+{
+  "name": "c2-board-live",
+  "version": "0.2.3",
+  "description": "DSH live bridge for the C2 relay board. v0.2.2 (2026-11-18): presetTokens — work-session auto-post uses the session's own seat token (seat-c) instead of the bridge token (dsh-seat-b). v0.2.1: writes heartbeat.json every tick (board /health.bridge age check) and prunes terminal tasks out of pendingJobs. v0.2.0: wake config hot-read from the desktop profile cordis.patch.yml. v0.2.3 (2026-11-18 identity governance): no fallback signing — a work session whose preset has no identity token is NOT posted on its behalf; an anonymous (控制台) alert says where the result lives. Auto-posts carry explicit from + instance.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.1-rc.2 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.mjs"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@local/path-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Path guard: denies write/edit on protected paths (engine assets, authoritative state, card DB) with a tool guard, so 'do not touch novel_engine/' stops being a sentence in a rule file and becomes a refusal. Structured tools are enforced; shell commands are observed (dry-run) because text matching cannot be a boundary.",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@local/dsh-self-report",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Host self-description, read-only: one tool that reports the live profile bundles + sha256, loaded Loader entries, agent presets (id / version / tool count), listening ports, and board seat listen state + watermarks. No writes, no board posts.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
