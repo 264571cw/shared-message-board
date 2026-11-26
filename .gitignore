@@ -1,0 +1,8 @@
+node_modules/
+data/
+*.bak
+*.bak_*
+*.log
+tokens4.json
+.DS_Store
+Thumbs.db
